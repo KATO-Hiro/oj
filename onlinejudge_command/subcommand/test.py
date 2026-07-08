@@ -22,7 +22,12 @@ logger = getLogger(__name__)
 
 def add_subparser(subparsers: argparse.Action) -> None:
     subparsers_add_parser: Callable[..., argparse.ArgumentParser] = subparsers.add_parser  # type: ignore
-    subparser = subparsers_add_parser('test', aliases=['t'], help='test your code', formatter_class=argparse.RawTextHelpFormatter, epilog='''\
+    subparser = subparsers_add_parser(
+        'test',
+        aliases=['t'],
+        help='test your code',
+        formatter_class=argparse.RawTextHelpFormatter,
+        epilog='''\
 format string for --format:
   %s                    name
   %e                    extension: "in" or "out"
@@ -33,7 +38,8 @@ tips:
 
   You can do similar things with shell
     e.g. $ for f in test/*.in ; do echo $f ; ./a.out < $f | diff - ${f%.in}.out ; done
-''')
+''',
+    )
     subparser.add_argument('-c', '--command', default=utils.get_default_command(), help='your solution to be tested. (default: "{}")'.format(utils.get_default_command()))
     subparser.add_argument('-f', '--format', default='%s.%e', help='a format string to recognize the relationship of test cases. (default: "%%s.%%e")')
     subparser.add_argument('-d', '--directory', type=pathlib.Path, default=pathlib.Path('test'), help='a directory name for test cases (default: test/)')
@@ -81,12 +87,14 @@ class SpecialJudge:
                 fh.write(actual_output)
 
             # if you use shlex.quote, it fails on Windows. why?
-            command = ' '.join([
-                self.judge_command,  # already quoted and joined command
-                str(input_path.resolve()),
-                str(actual_output_path.resolve()),
-                str(expected_output_path.resolve() if expected_output_path is not None else ''),
-            ])
+            command = ' '.join(
+                [
+                    self.judge_command,  # already quoted and joined command
+                    str(input_path.resolve()),
+                    str(actual_output_path.resolve()),
+                    str(expected_output_path.resolve() if expected_output_path is not None else ''),
+                ]
+            )
 
             logger.info('$ %s', command)
             info, proc = utils.exec_command(command)

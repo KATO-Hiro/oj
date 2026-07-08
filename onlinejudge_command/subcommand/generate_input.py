@@ -18,7 +18,12 @@ logger = getLogger(__name__)
 
 def add_subparser(subparsers: argparse.Action) -> None:
     subparsers_add_parser: Callable[..., argparse.ArgumentParser] = subparsers.add_parser  # type: ignore
-    subparser = subparsers_add_parser('generate-input', aliases=['g/i'], help='generate input files from given generator', formatter_class=argparse.RawTextHelpFormatter, epilog='''\
+    subparser = subparsers_add_parser(
+        'generate-input',
+        aliases=['g/i'],
+        help='generate input files from given generator',
+        formatter_class=argparse.RawTextHelpFormatter,
+        epilog='''\
 format string for --format:
   %s                    name
   %e                    extension: "in" or "out"
@@ -34,7 +39,8 @@ tips:
 
   You can do similar things with shell
     e.g. $ for i in `seq 100` ; do python3 generate.py > test/random-$i.in ; done
-''')
+''',
+    )
     subparser.add_argument('-f', '--format', default='%s.%e', help='a format string to recognize the relationship of test cases. (default: "%%s.%%e")')
     subparser.add_argument('-d', '--directory', type=pathlib.Path, default=pathlib.Path('test'), help='a directory name for test cases (default: test/)')
     subparser.add_argument('-t', '--tle', type=float, help='set the time limit (in second) (default: inf)')
@@ -72,7 +78,6 @@ def write_result(input_data: bytes, output_data: Optional[bytes], *, input_path:
     # acquire lock to print logs properly, if in parallel
     nullcontext = contextlib.nullcontext()
     with lock or nullcontext:
-
         if not input_path.parent.is_dir():
             os.makedirs(str(input_path.parent), exist_ok=True)
 
@@ -138,7 +143,6 @@ def check_randomness_of_generator(input_data: bytes, *, name: str, lock: Optiona
 
 def generate_input_single_case(generator: str, *, input_path: pathlib.Path, output_path: pathlib.Path, command: Optional[str], tle: Optional[float], name: str, lock: Optional[threading.Lock] = None, generated_input_hashes: Dict[bytes, str]) -> None:
     with BufferedExecutor(lock) as submit:
-
         # print the header
         submit(logger.info, '')
         submit(logger.info, '%s', name)
@@ -180,7 +184,6 @@ def simple_match(a: str, b: str) -> bool:
 
 def try_hack_once(generator: str, command: Optional[str], hack: str, *, tle: Optional[float], attempt: int, lock: Optional[threading.Lock] = None, generated_input_hashes: Dict[bytes, str]) -> Optional[Tuple[bytes, Optional[bytes]]]:
     with BufferedExecutor(lock) as submit:
-
         # print the header
         submit(logger.info, '')
         submit(logger.info, '%d-th attempt', attempt)

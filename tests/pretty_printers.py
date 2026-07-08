@@ -1,5 +1,4 @@
-"""This module has unit tests for onlinejudge_command.pretty_printers module.
-"""
+"""This module has unit tests for onlinejudge_command.pretty_printers module."""
 
 import textwrap
 import unittest
@@ -210,12 +209,14 @@ class RenderTokensTest(unittest.TestCase):
             _PrettyToken(_PrettyTokenType.BODY, 'world'),
             _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
         ]
-        expected = ''.join([
-            '<bold>hello</bold>',
-            '<dim>\n</dim>',
-            '<bold>world</bold>',
-            '<dim>\n</dim>',
-        ])
+        expected = ''.join(
+            [
+                '<bold>hello</bold>',
+                '<dim>\n</dim>',
+                '<bold>world</bold>',
+                '<dim>\n</dim>',
+            ]
+        )
 
         font_dim = lambda s: '<dim>' + s + '</dim>'
         font_bold = lambda s: '<bold>' + s + '</bold>'
@@ -229,12 +230,14 @@ class RenderTokensTest(unittest.TestCase):
             _PrettyToken(_PrettyTokenType.HINT, 'this is a hint message'),
             _PrettyToken(_PrettyTokenType.NEWLINE, '\r\n'),
         ]
-        expected = ''.join([
-            '<bold>hello world</bold>',
-            '<dim>_\\t</dim>',
-            '<dim>this is a hint message</dim>',
-            '<dim>\\r\n</dim>',
-        ])
+        expected = ''.join(
+            [
+                '<bold>hello world</bold>',
+                '<dim>_\\t</dim>',
+                '<dim>this is a hint message</dim>',
+                '<dim>\\r\n</dim>',
+            ]
+        )
 
         font_dim = lambda s: '<dim>' + s + '</dim>'
         font_bold = lambda s: '<bold>' + s + '</bold>'
@@ -244,112 +247,148 @@ class RenderTokensTest(unittest.TestCase):
 
 class MakeDiffBetweenFileAndFileTest(unittest.TestCase):
     def test_word_by_word(self) -> None:
-        a = ''.join([
-            '1 2 3\n',
-            '4 -1\n',
-            '6\n',
-        ])
-        b = ''.join([
-            '1 2 3\n',
-            '4 5\n',
-            '6\n',
-        ])
+        a = ''.join(
+            [
+                '1 2 3\n',
+                '4 -1\n',
+                '6\n',
+            ]
+        )
+        b = ''.join(
+            [
+                '1 2 3\n',
+                '4 5\n',
+                '6\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         expected = [
-            _LineDiffOp(lineno=1, left=[
-                _PrettyToken(_PrettyTokenType.BODY, '4'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_LEFT, '-1'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ], right=[
-                _PrettyToken(_PrettyTokenType.BODY, '4'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, '5'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ]),
+            _LineDiffOp(
+                lineno=1,
+                left=[
+                    _PrettyToken(_PrettyTokenType.BODY, '4'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_LEFT, '-1'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+                right=[
+                    _PrettyToken(_PrettyTokenType.BODY, '4'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, '5'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+            ),
         ]
 
         actual = _make_diff_between_file_and_file(a, b, compare_mode=compare_mode)
         self.assertEqual(actual, expected)
 
     def test_line_difflib(self) -> None:
-        a = ''.join([
-            '1 3\n',
-            'wow\n',
-            'he llo word\n',
-        ])
-        b = ''.join([
-            '1 2 3\n',
-            'wow\n',
-            'hello world\n',
-        ])
+        a = ''.join(
+            [
+                '1 3\n',
+                'wow\n',
+                'he llo word\n',
+            ]
+        )
+        b = ''.join(
+            [
+                '1 2 3\n',
+                'wow\n',
+                'hello world\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         expected = [
-            _LineDiffOp(lineno=0, left=[
-                _PrettyToken(_PrettyTokenType.BODY, '1'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY, '3'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ], right=[
-                _PrettyToken(_PrettyTokenType.BODY, '1'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, '2'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY, '3'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ]),
-            _LineDiffOp(lineno=2, left=[
-                _PrettyToken(_PrettyTokenType.BODY, 'he'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY, 'llo'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY, 'word'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ], right=[
-                _PrettyToken(_PrettyTokenType.BODY, 'hello'),
-                _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
-                _PrettyToken(_PrettyTokenType.BODY, 'wor'),
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'l'),
-                _PrettyToken(_PrettyTokenType.BODY, 'd'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ]),
+            _LineDiffOp(
+                lineno=0,
+                left=[
+                    _PrettyToken(_PrettyTokenType.BODY, '1'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY, '3'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+                right=[
+                    _PrettyToken(_PrettyTokenType.BODY, '1'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, '2'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY, '3'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+            ),
+            _LineDiffOp(
+                lineno=2,
+                left=[
+                    _PrettyToken(_PrettyTokenType.BODY, 'he'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY, 'llo'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY, 'word'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+                right=[
+                    _PrettyToken(_PrettyTokenType.BODY, 'hello'),
+                    _PrettyToken(_PrettyTokenType.WHITESPACE, ' '),
+                    _PrettyToken(_PrettyTokenType.BODY, 'wor'),
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'l'),
+                    _PrettyToken(_PrettyTokenType.BODY, 'd'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+            ),
         ]
 
         actual = _make_diff_between_file_and_file(a, b, compare_mode=compare_mode)
         self.assertEqual(actual, expected)
 
     def test_file_difflib(self) -> None:
-        a = ''.join([
-            'foo\n',
-            'baz\n',
-            'hello\n',
-            'world\n',
-            'hey\n',
-            'wow\n',
-        ])
-        b = ''.join([
-            'foo\n',
-            'bar\n',
-            'baz\n',
-            'hello\n',
-            'world\n',
-            'wow\n',
-            'wow\n',
-        ])
+        a = ''.join(
+            [
+                'foo\n',
+                'baz\n',
+                'hello\n',
+                'world\n',
+                'hey\n',
+                'wow\n',
+            ]
+        )
+        b = ''.join(
+            [
+                'foo\n',
+                'bar\n',
+                'baz\n',
+                'hello\n',
+                'world\n',
+                'wow\n',
+                'wow\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         expected = [
-            _LineDiffOp(lineno=1, left=None, right=[
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'bar'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ]),
-            _LineDiffOp(lineno=4, left=[
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_LEFT, 'hey'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ], right=None),
-            _LineDiffOp(lineno=6, left=None, right=[
-                _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'wow'),
-                _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
-            ]),
+            _LineDiffOp(
+                lineno=1,
+                left=None,
+                right=[
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'bar'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+            ),
+            _LineDiffOp(
+                lineno=4,
+                left=[
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_LEFT, 'hey'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+                right=None,
+            ),
+            _LineDiffOp(
+                lineno=6,
+                left=None,
+                right=[
+                    _PrettyToken(_PrettyTokenType.BODY_HIGHLIGHT_RIGHT, 'wow'),
+                    _PrettyToken(_PrettyTokenType.NEWLINE, '\n'),
+                ],
+            ),
         ]
 
         actual = _make_diff_between_file_and_file(a, b, compare_mode=compare_mode)
@@ -358,16 +397,20 @@ class MakeDiffBetweenFileAndFileTest(unittest.TestCase):
 
 class MakePrettyDiffTest(unittest.TestCase):
     def test_word_by_word(self) -> None:
-        a = ''.join([
-            '1 2 3\n',
-            '4 -1\n',
-            '6\n',
-        ])
-        b = ''.join([
-            '1 2 3\n',
-            '4 5\n',
-            '6\n',
-        ])
+        a = ''.join(
+            [
+                '1 2 3\n',
+                '4 -1\n',
+                '6\n',
+            ]
+        )
+        b = ''.join(
+            [
+                '1 2 3\n',
+                '4 5\n',
+                '6\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         char_in_line = 40
         limit = 40
@@ -387,16 +430,20 @@ class MakePrettyDiffTest(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_line_difflib(self) -> None:
-        a = ''.join([
-            '1 3\n',
-            'wow\n',
-            'he llo word\n',
-        ])
-        b = ''.join([
-            '1 2 3\n',
-            'wow\n',
-            'hello world\n',
-        ])
+        a = ''.join(
+            [
+                '1 3\n',
+                'wow\n',
+                'he llo word\n',
+            ]
+        )
+        b = ''.join(
+            [
+                '1 2 3\n',
+                'wow\n',
+                'hello world\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         char_in_line = 40
         limit = 40
@@ -416,23 +463,27 @@ class MakePrettyDiffTest(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_file_difflib(self) -> None:
-        a = ''.join([
-            'foo\n',
-            'baz\n',
-            'hello\n',
-            'world\n',
-            'hey\n',
-            'wow\n',
-        ])
-        b = ''.join([
-            'foo\n',
-            'bar\n',
-            'baz\n',
-            'hello\n',
-            'world\n',
-            'wow\n',
-            'wow\n',
-        ])
+        a = ''.join(
+            [
+                'foo\n',
+                'baz\n',
+                'hello\n',
+                'world\n',
+                'hey\n',
+                'wow\n',
+            ]
+        )
+        b = ''.join(
+            [
+                'foo\n',
+                'bar\n',
+                'baz\n',
+                'hello\n',
+                'world\n',
+                'wow\n',
+                'wow\n',
+            ]
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         char_in_line = 40
         limit = 40
@@ -459,12 +510,18 @@ class MakePrettyDiffTest(unittest.TestCase):
 
 class MakePrettyDiffLimitTest(unittest.TestCase):
     def test_with_limit(self) -> None:
-        a = ''.join([
-            'a\n',
-        ] * 100)
-        b = ''.join([
-            'b\n',
-        ] * 100)
+        a = ''.join(
+            [
+                'a\n',
+            ]
+            * 100
+        )
+        b = ''.join(
+            [
+                'b\n',
+            ]
+            * 100
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         char_in_line = 40
         limit = 40
@@ -479,12 +536,18 @@ class MakePrettyDiffLimitTest(unittest.TestCase):
         self.assertEqual(len(actual.splitlines()), expected)
 
     def test_without_limit(self) -> None:
-        a = ''.join([
-            'a\n',
-        ] * 100)
-        b = ''.join([
-            'b\n',
-        ] * 100)
+        a = ''.join(
+            [
+                'a\n',
+            ]
+            * 100
+        )
+        b = ''.join(
+            [
+                'b\n',
+            ]
+            * 100
+        )
         compare_mode = CompareMode.CRLF_INSENSITIVE_EXACT_MATCH
         char_in_line = 40
         limit = -1

@@ -13,7 +13,9 @@ try:
 except ImportError:
     import sys
     import textwrap
-    print(textwrap.dedent("""\
+
+    print(
+        textwrap.dedent("""\
         You failed to upgrade online-judge-tools because you upgraded from a too old verion (< 10.0.0).
         Please execute:
 
@@ -31,6 +33,8 @@ except ImportError:
                 (no output)
 
             3. Reinstall online-judge-tools.
-                $ pip3 install online-judge-tools"""), file=sys.stderr)
+                $ pip3 install online-judge-tools"""),
+        file=sys.stderr,
+    )
     sys.exit(1)
 # pylint: enable=unused-import,ungrouped-imports

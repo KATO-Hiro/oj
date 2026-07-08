@@ -55,7 +55,7 @@ def _tokenize_str(s: str) -> List[_PrettyToken]:
 
 def _tokenize_line(line: str) -> List[_PrettyToken]:
     body = line.rstrip()
-    newline = line[len(body):]
+    newline = line[len(body) :]
     tokens = []
 
     # add the body of line
@@ -68,7 +68,7 @@ def _tokenize_line(line: str) -> List[_PrettyToken]:
             tokens.append(_PrettyToken(_PrettyTokenType.NEWLINE, newline))
         else:
             whitespace = newline.rstrip('\n')
-            newline = newline[len(whitespace):]
+            newline = newline[len(whitespace) :]
             if whitespace:
                 tokens.append(_PrettyToken(_PrettyTokenType.WHITESPACE, whitespace))
             tokens.append(_PrettyToken(_PrettyTokenType.HINT, '(trailing whitespace)'))
@@ -99,8 +99,7 @@ def _warn_if_empty(tokens: List[_PrettyToken]) -> List[_PrettyToken]:
 
 
 def _tokenize_large_file_content(*, content: bytes, limit: int, head: int, tail: int, char_in_line: int) -> List[_PrettyToken]:
-    """`_tokenize_large_file_content` constructs the intermediate representations. They have no color infomation.
-    """
+    """`_tokenize_large_file_content` constructs the intermediate representations. They have no color infomation."""
 
     assert head + tail < limit
 
@@ -127,7 +126,7 @@ def _tokenize_large_file_content(*, content: bytes, limit: int, head: int, tail:
         if len(text) < char_in_line * limit:
             return candidate_do_nothing(text)
 
-        l = len(text[:char_in_line * head].rstrip())
+        l = len(text[: char_in_line * head].rstrip())
         r = len(text) - char_in_line * tail
         tokens = []
         for line in text[:l].splitlines(keepends=True):
@@ -169,8 +168,7 @@ def _render_tokens(
     font_blue: Optional[Callable[[str], str]] = None,
     font_normal: Optional[Callable[[str], str]] = None,
 ) -> str:
-    """`_tokenize_large_file_content` generate the result string. It is colored.
-    """
+    """`_tokenize_large_file_content` generate the result string. It is colored."""
 
     if font_bold is None:
         font_bold = lambda s: colorama.Style.BRIGHT + s + colorama.Style.RESET_ALL
@@ -309,7 +307,7 @@ def _make_diff_between_line_and_line_by_difflib(a: str, b: str) -> Tuple[List[_P
     # https://docs.python.org/ja/3/library/difflib.html#difflib.SequenceMatcher.get_opcodes
     matcher: difflib.SequenceMatcher = difflib.SequenceMatcher()
     matcher.set_seqs(a.rstrip('\n'), b.rstrip('\n'))
-    for (tag, l_a, r_a, l_b, r_b) in matcher.get_opcodes():
+    for tag, l_a, r_a, l_b, r_b in matcher.get_opcodes():
         if tag == 'replace':
             tokens_a.extend(_tokenize_str_with_highlight(a[l_a:r_a], is_right=False))
             tokens_b.extend(_tokenize_str_with_highlight(b[l_b:r_b], is_right=True))
@@ -326,9 +324,9 @@ def _make_diff_between_line_and_line_by_difflib(a: str, b: str) -> Tuple[List[_P
             assert False
 
     if len(a.rstrip('\n')) < len(a):
-        tokens_a.append(_PrettyToken(_PrettyTokenType.NEWLINE, a[len(a.rstrip('\n')):]))
+        tokens_a.append(_PrettyToken(_PrettyTokenType.NEWLINE, a[len(a.rstrip('\n')) :]))
     if len(b.rstrip('\n')) < len(b):
-        tokens_b.append(_PrettyToken(_PrettyTokenType.NEWLINE, b[len(b.rstrip('\n')):]))
+        tokens_b.append(_PrettyToken(_PrettyTokenType.NEWLINE, b[len(b.rstrip('\n')) :]))
     tokens_a = _optimize_tokens(tokens_a)
     tokens_b = _optimize_tokens(tokens_b)
     return tokens_a, tokens_b
@@ -398,7 +396,7 @@ def _make_diff_between_file_and_file_by_difflib(a: str, b: str) -> List[_LineDif
     # https://docs.python.org/ja/3/library/difflib.html#difflib.SequenceMatcher.get_opcodes
     matcher: difflib.SequenceMatcher = difflib.SequenceMatcher()
     matcher.set_seqs(lines_a, lines_b)
-    for (tag, l_a, r_a, l_b, r_b) in matcher.get_opcodes():
+    for tag, l_a, r_a, l_b, r_b in matcher.get_opcodes():
         if tag == 'replace':
             while l_a < r_a and l_a < l_b:
                 tokens = _tokenize_line_with_highlight(lines_a[l_a], is_right=False)

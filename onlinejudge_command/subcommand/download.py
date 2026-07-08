@@ -20,7 +20,12 @@ logger = getLogger(__name__)
 
 def add_subparser(subparsers: argparse.Action) -> None:
     subparsers_add_parser: Callable[..., argparse.ArgumentParser] = subparsers.add_parser  # type: ignore
-    subparser = subparsers_add_parser('download', aliases=['d', 'dl'], help='download sample cases', formatter_class=argparse.RawTextHelpFormatter, epilog='''\
+    subparser = subparsers_add_parser(
+        'download',
+        aliases=['d', 'dl'],
+        help='download sample cases',
+        formatter_class=argparse.RawTextHelpFormatter,
+        epilog='''\
 supported services:
   Anarchy Golf
   Aizu Online Judge (including the Arena)
@@ -56,7 +61,8 @@ tips:
 
   You can do similar things with shell and oj-api command. see https://github.com/online-judge-tools/api-client
     e.g. $ oj-api get-problem https://atcoder.jp/contests/agc001/tasks/agc001_a | jq -cr '.result.tests | to_entries[] | [{path: "test/sample-\\(.key).in", data: .value.input}, {path: "test/sample-\\(.key).out", data: .value.output}][] | {path, data: @sh "\\(.data)"} | "mkdir -p test; echo -n \\(.data) > \\(.path)"' | sh
-''')
+''',
+    )
     subparser.add_argument('url')
     subparser.add_argument('-f', '--format', help='a format string to specify paths of cases (default: "sample-%%i.%%e" if not --system)')  # default must be None for --system
     subparser.add_argument('-d', '--directory', type=pathlib.Path, help='a directory name for test cases (default: test/)')  # default must be None for guessing in submit command
@@ -95,7 +101,10 @@ def run(args: argparse.Namespace) -> bool:
     with utils.new_session_with_our_user_agent(path=args.cookie) as sess:
         if isinstance(problem, AtCoderProblem) and args.system:
             if not args.dropbox_token:
-                logger.info(utils.HINT + 'You need to give the access token. Please do the following:\n%s', textwrap.dedent("""
+                logger.info(
+                    utils.HINT + 'You need to give the access token. Please do the following:\n%s',
+                    textwrap.dedent(
+                        """
                         1. Open the following URL in your browser:
                             https://www.dropbox.com/oauth2/authorize?client_id=153gig8dqgk3ujg&response_type=code
                         2. Authorize the app and take the access code.
@@ -103,10 +112,14 @@ def run(args: argparse.Namespace) -> bool:
                             $ curl https://api.dropbox.com/oauth2/token --user 153gig8dqgk3ujg:5l7o7lh73o8i9ux --data grant_type=authorization_code --data code=${YOUR_ACCESS_CODE}
                         4. Get the access token from the JSON. It is in the "access_token" field.
                         5. Use the access token. For example:
-                            $ oj download """ + problem.get_url() + """ --system --dropbox-token=${YOUR_ACCESS_TOKEN}
+                            $ oj download """
+                        + problem.get_url()
+                        + """ --system --dropbox-token=${YOUR_ACCESS_TOKEN}
 
                     (Please take care that the access code and the access token are CONFIDENTIAL information. DON'T SHARE with other people!)
-                """))
+                """
+                    ),
+                )
                 raise SampleParseError("--dropbox-token is not given")
             sess.headers['Authorization'] = 'Bearer {}'.format(args.dropbox_token)
         if args.yukicoder_token and isinstance(problem, YukicoderProblem):

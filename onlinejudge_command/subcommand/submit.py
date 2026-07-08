@@ -17,7 +17,12 @@ logger = getLogger(__name__)
 
 def add_subparser(subparsers: argparse.Action) -> None:
     subparsers_add_parser: Callable[..., argparse.ArgumentParser] = subparsers.add_parser  # type: ignore
-    subparser = subparsers_add_parser('submit', aliases=['s'], help='submit your solution', formatter_class=argparse.RawTextHelpFormatter, epilog='''\
+    subparser = subparsers_add_parser(
+        'submit',
+        aliases=['s'],
+        help='submit your solution',
+        formatter_class=argparse.RawTextHelpFormatter,
+        epilog='''\
 supported services:
   AtCoder
   Codeforces
@@ -30,7 +35,8 @@ tips:
 
   you can do similar things with shell and oj-api command. see https://github.com/online-judge-tools/api-client
     e.g. $ oj-api submit-code --file main.cpp --language $(oj-api guess-language-id --file main.cpp https://atcoder.jp/contests/agc001/tasks/agc001_a | jq -r .result.id) https://atcoder.jp/contests/agc001/tasks/agc001_a
-''')
+''',
+    )
     subparser.add_argument('url', nargs='?', help='the URL of the problem to submit. if not given, guessed from history of download command.')
     subparser.add_argument('file', type=pathlib.Path)
     subparser.add_argument('-l', '--language', help='narrow down language choices if ambiguous')
@@ -143,7 +149,7 @@ def run(args: argparse.Namespace) -> bool:
         # confirm
         guessed_unmatch = [problem.get_url()] != guessed_urls
         if guessed_unmatch:
-            samples_text = ('samples of "{}'.format('", "'.join(guessed_urls)) if guessed_urls else 'no samples')
+            samples_text = 'samples of "{}'.format('", "'.join(guessed_urls)) if guessed_urls else 'no samples'
             logger.warning('the problem "%s" is specified to submit, but %s were downloaded in this directory. this may be mis-operation', problem.get_url(), samples_text)
         if args.wait:
             time.sleep(args.wait / 2)
@@ -383,46 +389,46 @@ def guess_lang_ids_of_file(filename: pathlib.Path, code: bytes, language_dict, c
     else:
         logger.debug('language guessing: others')
         table = [
-             { 'names': [ 'awk'                   ], 'exts': [ 'awk'       ] },
-             { 'names': [ 'bash'                  ], 'exts': [ 'sh'        ] },
-             { 'names': [ 'brainfuck'             ], 'exts': [ 'bf'        ] },
-             { 'names': [ 'c#'                    ], 'exts': [ 'cs'        ] },
-             { 'names': [ 'c'                     ], 'exts': [ 'c'         ], 'split': True },
-             { 'names': [ 'ceylon'                ], 'exts': [ 'ceylon'    ] },
-             { 'names': [ 'clojure'               ], 'exts': [ 'clj'       ] },
-             { 'names': [ 'common lisp'           ], 'exts': [ 'lisp', 'lsp', 'cl' ] },
-             { 'names': [ 'crystal'               ], 'exts': [ 'cr'        ] },
-             { 'names': [ 'd'                     ], 'exts': [ 'd'         ], 'split': True },
-             { 'names': [ 'f#'                    ], 'exts': [ 'fs'        ] },
-             { 'names': [ 'fortran'               ], 'exts': [ 'for', 'f', 'f90', 'f95', 'f03' ] },
-             { 'names': [ 'go'                    ], 'exts': [ 'go'        ], 'split': True },
-             { 'names': [ 'haskell'               ], 'exts': [ 'hs'        ] },
-             { 'names': [ 'java'                  ], 'exts': [ 'java'      ] },
-             { 'names': [ 'javascript'            ], 'exts': [ 'js'        ] },
-             { 'names': [ 'julia'                 ], 'exts': [ 'jl'        ] },
-             { 'names': [ 'kotlin'                ], 'exts': [ 'kt', 'kts' ] },
-             { 'names': [ 'lua'                   ], 'exts': [ 'lua'       ] },
-             { 'names': [ 'nim'                   ], 'exts': [ 'nim'       ] },
-             { 'names': [ 'moonscript'            ], 'exts': [ 'moon'      ] },
-             { 'names': [ 'objective-c'           ], 'exts': [ 'm'         ] },
-             { 'names': [ 'ocaml'                 ], 'exts': [ 'ml'        ] },
-             { 'names': [ 'octave'                ], 'exts': [ 'm'         ] },
-             { 'names': [ 'pascal'                ], 'exts': [ 'pas'       ] },
-             { 'names': [ 'perl6'                 ], 'exts': [ 'p6', 'pl6', 'pm6' ] },
-             { 'names': [ 'perl'                  ], 'exts': [ 'pl', 'pm'  ], 'split': True },
-             { 'names': [ 'php'                   ], 'exts': [ 'php'       ] },
-             { 'names': [ 'ruby'                  ], 'exts': [ 'rb'        ] },
-             { 'names': [ 'rust'                  ], 'exts': [ 'rs'        ] },
-             { 'names': [ 'scala'                 ], 'exts': [ 'scala'     ] },
-             { 'names': [ 'scheme'                ], 'exts': [ 'scm'       ] },
-             { 'names': [ 'sed'                   ], 'exts': [ 'sed'       ] },
-             { 'names': [ 'standard ml'           ], 'exts': [ 'sml'       ] },
-             { 'names': [ 'swift'                 ], 'exts': [ 'swift'     ] },
-             { 'names': [ 'text'                  ], 'exts': [ 'txt'       ] },
-             { 'names': [ 'typescript'            ], 'exts': [ 'ts'        ] },
-             { 'names': [ 'unlambda'              ], 'exts': [ 'unl'       ] },
-             { 'names': [ 'vim script'            ], 'exts': [ 'vim'       ] },
-             { 'names': [ 'visual basic'          ], 'exts': [ 'vb'        ] },
+            {'names': ['awk'], 'exts': ['awk']},
+            {'names': ['bash'], 'exts': ['sh']},
+            {'names': ['brainfuck'], 'exts': ['bf']},
+            {'names': ['c#'], 'exts': ['cs']},
+            {'names': ['c'], 'exts': ['c'], 'split': True},
+            {'names': ['ceylon'], 'exts': ['ceylon']},
+            {'names': ['clojure'], 'exts': ['clj']},
+            {'names': ['common lisp'], 'exts': ['lisp', 'lsp', 'cl']},
+            {'names': ['crystal'], 'exts': ['cr']},
+            {'names': ['d'], 'exts': ['d'], 'split': True},
+            {'names': ['f#'], 'exts': ['fs']},
+            {'names': ['fortran'], 'exts': ['for', 'f', 'f90', 'f95', 'f03']},
+            {'names': ['go'], 'exts': ['go'], 'split': True},
+            {'names': ['haskell'], 'exts': ['hs']},
+            {'names': ['java'], 'exts': ['java']},
+            {'names': ['javascript'], 'exts': ['js']},
+            {'names': ['julia'], 'exts': ['jl']},
+            {'names': ['kotlin'], 'exts': ['kt', 'kts']},
+            {'names': ['lua'], 'exts': ['lua']},
+            {'names': ['nim'], 'exts': ['nim']},
+            {'names': ['moonscript'], 'exts': ['moon']},
+            {'names': ['objective-c'], 'exts': ['m']},
+            {'names': ['ocaml'], 'exts': ['ml']},
+            {'names': ['octave'], 'exts': ['m']},
+            {'names': ['pascal'], 'exts': ['pas']},
+            {'names': ['perl6'], 'exts': ['p6', 'pl6', 'pm6']},
+            {'names': ['perl'], 'exts': ['pl', 'pm'], 'split': True},
+            {'names': ['php'], 'exts': ['php']},
+            {'names': ['ruby'], 'exts': ['rb']},
+            {'names': ['rust'], 'exts': ['rs']},
+            {'names': ['scala'], 'exts': ['scala']},
+            {'names': ['scheme'], 'exts': ['scm']},
+            {'names': ['sed'], 'exts': ['sed']},
+            {'names': ['standard ml'], 'exts': ['sml']},
+            {'names': ['swift'], 'exts': ['swift']},
+            {'names': ['text'], 'exts': ['txt']},
+            {'names': ['typescript'], 'exts': ['ts']},
+            {'names': ['unlambda'], 'exts': ['unl']},
+            {'names': ['vim script'], 'exts': ['vim']},
+            {'names': ['visual basic'], 'exts': ['vb']},
         ]  # type: List[Dict[str, Any]]  # yapf: disable
 
         lang_ids = []

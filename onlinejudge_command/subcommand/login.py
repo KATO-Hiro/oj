@@ -18,7 +18,12 @@ logger = getLogger(__name__)
 
 def add_subparser(subparsers: argparse.Action) -> None:
     subparsers_add_parser: Callable[..., argparse.ArgumentParser] = subparsers.add_parser  # type: ignore
-    subparser = subparsers_add_parser('login', aliases=['l'], help='login to a service', formatter_class=argparse.RawTextHelpFormatter, epilog='''\
+    subparser = subparsers_add_parser(
+        'login',
+        aliases=['l'],
+        help='login to a service',
+        formatter_class=argparse.RawTextHelpFormatter,
+        epilog='''\
 supported services:
   AtCoder
   Codeforces
@@ -29,7 +34,8 @@ supported services:
 tips:
   You can do similar things with shell and oj-api command. see https://github.com/online-judge-tools/api-client
     e.g. $ USERNAME=foo PASSWORD=bar oj-api login-service https://atcoder.jp/
-''')
+''',
+    )
     subparser.add_argument('url')
     subparser.add_argument('-u', '--username')
     subparser.add_argument('-p', '--password')
@@ -99,7 +105,9 @@ def get_webdriver() -> Any:
         logger.error(e)
 
     logger.error('No WebDriver is available.')
-    logger.info(utils.HINT + textwrap.dedent("""
+    logger.info(
+        utils.HINT
+        + textwrap.dedent("""
         Please install a WebDriver.
         See https://www.selenium.dev/documentation/en/webdriver/driver_requirements/
 
@@ -112,7 +120,8 @@ def get_webdriver() -> Any:
             If you use Windows:
                 1. Install Chocolatey. See https://chocolatey.org/
                 2. Run > choco install selenium-all-drivers
-    """))
+    """)
+    )
     raise WebDriverException('No WebDriver is installed.')
 
 
@@ -171,7 +180,6 @@ def run(args: argparse.Namespace) -> bool:
         return False
 
     with utils.new_session_with_our_user_agent(path=args.cookie) as session:
-
         if is_logged_in_with_message(service, session=session):
             return True
         else:

@@ -45,321 +45,240 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', cat()],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'foo\n'},
+                {'path': 'test/sample-3.in', 'data': 'foo  bar \n'},
+                {'path': 'test/sample-3.out', 'data': 'foo bar\n'},
+                {'path': 'test/sample-4.in', 'data': 'foo \n bar \n'},
+                {'path': 'test/sample-4.out', 'data': 'foo bar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'foo  bar \n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.out',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'foo  bar \n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'foo bar\n'
-                },
-                {
-                    'path': 'test/sample-4.in',
-                    'data': 'foo \n bar \n'
-                },
-                {
-                    'path': 'test/sample-4.out',
-                    'data': 'foo bar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-4',
+                        'input': '%s/test/sample-4.in',
+                        'output': '%s/test/sample-4.out',
+                    },
+                    'output': 'foo \n bar \n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'foo  bar \n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-4',
-                    'input': '%s/test/sample-4.in',
-                    'output': '%s/test/sample-4.out',
-                },
-                'output': 'foo \n bar \n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_simple_with_ignore_spaces(self):
         self.snippet_call_test(
             args=['-c', cat(), '--compare-mode', 'ignore-spaces'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'foo\n'},
+                {'path': 'test/sample-3.in', 'data': 'foo  bar \n'},
+                {'path': 'test/sample-3.out', 'data': 'foo bar\n'},
+                {'path': 'test/sample-4.in', 'data': 'foo \n bar \n'},
+                {'path': 'test/sample-4.out', 'data': 'foo bar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'foo  bar \n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.out',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'foo  bar \n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'foo bar\n'
-                },
-                {
-                    'path': 'test/sample-4.in',
-                    'data': 'foo \n bar \n'
-                },
-                {
-                    'path': 'test/sample-4.out',
-                    'data': 'foo bar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-4',
+                        'input': '%s/test/sample-4.in',
+                        'output': '%s/test/sample-4.out',
+                    },
+                    'output': 'foo \n bar \n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'foo  bar \n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-4',
-                    'input': '%s/test/sample-4.in',
-                    'output': '%s/test/sample-4.out',
-                },
-                'output': 'foo \n bar \n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_simple_with_ignore_spaces_and_newlines(self):
         self.snippet_call_test(
             args=['-c', cat(), '--compare-mode', 'ignore-spaces-and-newlines'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'foo\n'},
+                {'path': 'test/sample-3.in', 'data': 'foo  bar \n'},
+                {'path': 'test/sample-3.out', 'data': 'foo bar\n'},
+                {'path': 'test/sample-4.in', 'data': 'foo \n bar \n'},
+                {'path': 'test/sample-4.out', 'data': 'foo bar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'foo  bar \n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.out',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'foo  bar \n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'foo bar\n'
-                },
-                {
-                    'path': 'test/sample-4.in',
-                    'data': 'foo \n bar \n'
-                },
-                {
-                    'path': 'test/sample-4.out',
-                    'data': 'foo bar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-4',
+                        'input': '%s/test/sample-4.in',
+                        'output': '%s/test/sample-4.out',
+                    },
+                    'output': 'foo \n bar \n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'foo  bar \n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-4',
-                    'input': '%s/test/sample-4.in',
-                    'output': '%s/test/sample-4.out',
-                },
-                'output': 'foo \n bar \n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_float(self):
         self.snippet_call_test(
             args=['-c', cat(), '-e', '0.1'],
             files=[
+                {'path': 'test/sample-1.in', 'data': '1.0\n'},
+                {'path': 'test/sample-1.out', 'data': '1.0001\n'},
+                {'path': 'test/sample-2.in', 'data': '1.0\n'},
+                {'path': 'test/sample-2.out', 'data': '1.2\n'},
+                {'path': 'test/sample-3.in', 'data': 'foo 3.01\n'},
+                {'path': 'test/sample-3.out', 'data': 'foo 3.02\n'},
+                {'path': 'test/sample-4.in', 'data': 'foo\n'},
+                {'path': 'test/sample-4.out', 'data': 'bar\n'},
+                {'path': 'test/sample-5.in', 'data': '1.0\n2.0\n'},
+                {'path': 'test/sample-5.out', 'data': '1.0\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': '1.0\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': '1.0\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': '1.0001\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': '1.0\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': '1.0\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'foo 3.01\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.out',
-                    'data': '1.2\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-4',
+                        'input': '%s/test/sample-4.in',
+                        'output': '%s/test/sample-4.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-3.in',
-                    'data': 'foo 3.01\n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'foo 3.02\n'
-                },
-                {
-                    'path': 'test/sample-4.in',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-4.out',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test/sample-5.in',
-                    'data': '1.0\n2.0\n'
-                },
-                {
-                    'path': 'test/sample-5.out',
-                    'data': '1.0\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-5',
+                        'input': '%s/test/sample-5.in',
+                        'output': '%s/test/sample-5.out',
+                    },
+                    'output': '1.0\n2.0\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': '1.0\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': '1.0\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'foo 3.01\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-4',
-                    'input': '%s/test/sample-4.in',
-                    'output': '%s/test/sample-4.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-5',
-                    'input': '%s/test/sample-5.in',
-                    'output': '%s/test/sample-5.out',
-                },
-                'output': '1.0\n2.0\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_special_judge(self):
@@ -375,343 +294,257 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', echo('foo'), '--judge-command', assert_each_line_count(2, 1, 3)],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\nfoobar\n'.replace('\n', os.linesep)},
+                {'path': 'test/sample-1.out', 'data': 'foo\nfoo\nfoo\n'.replace('\n', os.linesep)},
+                {'path': 'test/sample-2.in', 'data': 'foo\nfoobar\n'.replace('\n', os.linesep)},
+                {'path': 'test/sample-2.out', 'data': 'foo\nfoo\nfoo\nbar\n'.replace('\n', os.linesep)},
+                {'path': 'test/sample-3.in', 'data': 'foofoobar\n'.replace('\n', os.linesep)},
+                {'path': 'test/sample-3.out', 'data': 'foo\nfoo\nfoo\n'.replace('\n', os.linesep)},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\nfoobar\n'.replace('\n', os.linesep)
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nfoo\nfoo\n'.replace('\n', os.linesep)
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'foo\nfoobar\n'.replace('\n', os.linesep)
-                },
-                {
-                    'path': 'test/sample-2.out',
-                    'data': 'foo\nfoo\nfoo\nbar\n'.replace('\n', os.linesep)
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'foofoobar\n'.replace('\n', os.linesep)
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'foo\nfoo\nfoo\n'.replace('\n', os.linesep)
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_multiline(self):
         self.snippet_call_test(
             args=['-c', cat()],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\nfoobar\n'},
+                {'path': 'test/sample-2.out', 'data': 'bar\nbarbar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\nfoobar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\nfoobar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nfoobar\n'
-                },
-                {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\nfoobar\n'
-                },
-                {
-                    'path': 'test/sample-2.out',
-                    'data': 'bar\nbarbar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar\nfoobar\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\nfoobar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar\nfoobar\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_multiline_with_display_mode_diff(self):
         self.snippet_call_test(
             args=['-c', cat(), '--display-mode', 'diff'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar baz\nfoo bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'hello world\nhello world\n'},
+                {'path': 'test/sample-3.in', 'data': 'bar\nfoo\n'},
+                {'path': 'test/sample-3.out', 'data': 'bar\nfoobar\nbar\n'},
+                {'path': 'test/sample-4.in', 'data': 'bar\nfoobar\nbar\n'},
+                {'path': 'test/sample-4.out', 'data': 'bar\nfoobar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\nfoobar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\nfoobar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nfoobar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar baz\nfoo bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar baz\nfoo bar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'bar\nfoo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-2.out',
-                    'data': 'hello world\nhello world\n'
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'bar\nfoo\n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'bar\nfoobar\nbar\n'
-                },
-                {
-                    'path': 'test/sample-4.in',
-                    'data': 'bar\nfoobar\nbar\n'
-                },
-                {
-                    'path': 'test/sample-4.out',
-                    'data': 'bar\nfoobar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-4',
+                        'input': '%s/test/sample-4.in',
+                        'output': '%s/test/sample-4.out',
+                    },
+                    'output': 'bar\nfoobar\nbar\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\nfoobar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar baz\nfoo bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'bar\nfoo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-4',
-                    'input': '%s/test/sample-4.in',
-                    'output': '%s/test/sample-4.out',
-                },
-                'output': 'bar\nfoobar\nbar\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_with_display_mode_all(self):
         self.snippet_call_test(
             args=['-c', cat(), '--display-mode', 'all'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\nfoobar\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\nfoobar\n'},
+                {'path': 'test/sample-2.out', 'data': 'bar\nbarbar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\nfoobar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\nfoobar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nfoobar\n'
-                },
-                {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\nfoobar\n'
-                },
-                {
-                    'path': 'test/sample-2.out',
-                    'data': 'bar\nbarbar\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                        'output': '%s/test/sample-2.out',
+                    },
+                    'output': 'bar\nfoobar\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\nfoobar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                    'output': '%s/test/sample-2.out',
-                },
-                'output': 'bar\nfoobar\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_select(self):
         self.snippet_call_test(
             args=['-c', cat(), 'test/sample-2.in', 'test/sample-3.in', 'test/sample-3.out'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'Yes\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'No\n'},
+                {'path': 'test/sample-3.in', 'data': 'baz\n'},
+                {'path': 'test/sample-3.out', 'data': 'No\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.out',
-                    'data': 'Yes\n'
-                },
-                {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test/sample-2.out',
-                    'data': 'No\n'
-                },
-                {
-                    'path': 'test/sample-3.in',
-                    'data': 'baz\n'
-                },
-                {
-                    'path': 'test/sample-3.out',
-                    'data': 'No\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-3',
+                        'input': '%s/test/sample-3.in',
+                        'output': '%s/test/sample-3.out',
+                    },
+                    'output': 'baz\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-3',
-                    'input': '%s/test/sample-3.in',
-                    'output': '%s/test/sample-3.out',
-                },
-                'output': 'baz\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_shell(self):
         self.snippet_call_test(
             args=['-c', '{} ./build/foo.py hoge'.format(sys.executable)],
             files=[
-                {
-                    'path': 'build/foo.py',
-                    'data': 'import sys\nprint(sys.argv[1])\n',
-                    'executable': True
-                },
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\n'
-                },
+                {'path': 'build/foo.py', 'data': 'import sys\nprint(sys.argv[1])\n', 'executable': True},
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'hoge\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'hoge\n',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_test_ignore_backup(self):
         self.snippet_call_test(
             args=['-c', cat()],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.in~', 'data': 'bar\n'},
+                {'path': 'test/sample-1.out', 'data': 'bar\n'},
+                {'path': 'test/sample-2.in', 'data': 'baz\n'},
+                {'path': 'test/sample-2.in~', 'data': 'bar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'test/sample-1.in~',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test/sample-2.in',
-                    'data': 'baz\n'
-                },
-                {
-                    'path': 'test/sample-2.in~',
-                    'data': 'bar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                    },
+                    'output': 'baz\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                },
-                'output': 'baz\n',
-                'exitcode': 0,
-            }],
         )
 
     @unittest.expectedFailure
@@ -720,14 +553,8 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', cat(), '--no-ignore-backup'],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-1.in~',
-                    'data': 'bar\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.in~', 'data': 'bar\n'},
             ],
             expected=None,
         )
@@ -736,157 +563,113 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', cat(), '-d', 'p/o/../../p/o/y/o'],
             files=[
-                {
-                    'path': 'p/o/y/o/sample-1.in',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'p/o/y/o/sample-1.out',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-2.in',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test/sample-2.out',
-                    'data': 'bar\n'
-                },
+                {'path': 'p/o/y/o/sample-1.in', 'data': 'foo\n'},
+                {'path': 'p/o/y/o/sample-1.out', 'data': 'foo\n'},
+                {'path': 'test/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test/sample-2.out', 'data': 'bar\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/p/o/y/o/sample-1.in',
-                    'output': '%s/p/o/y/o/sample-1.out',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/p/o/y/o/sample-1.in',
+                        'output': '%s/p/o/y/o/sample-1.out',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_test_format(self):
         self.snippet_call_test(
             args=['-c', cat(), '-d', 'yuki/coder', '-f', 'test_%e/%s'],
             files=[
-                {
-                    'path': 'yuki/coder/test_in/sample-1.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'yuki/coder/test_out/sample-1.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test_in/sample-2.in',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'test_out/sample-2.out',
-                    'data': 'bar\n'
-                },
+                {'path': 'yuki/coder/test_in/sample-1.txt', 'data': 'foo\n'},
+                {'path': 'yuki/coder/test_out/sample-1.txt', 'data': 'foo\n'},
+                {'path': 'test_in/sample-2.in', 'data': 'bar\n'},
+                {'path': 'test_out/sample-2.out', 'data': 'bar\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1.txt',
-                    'input': '%s/yuki/coder/test_in/sample-1.txt',
-                    'output': '%s/yuki/coder/test_out/sample-1.txt',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1.txt',
+                        'input': '%s/yuki/coder/test_in/sample-1.txt',
+                        'output': '%s/yuki/coder/test_out/sample-1.txt',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_test_format_select(self):
         self.snippet_call_test(
             args=['-c', cat(), '-d', 'yuki/coder', '-f', 'test_%e/%s', 'yuki/coder/test_in/sample-2.txt', 'yuki/coder/test_in/sample-3.txt', 'yuki/coder/test_out/sample-3.txt'],
             files=[
+                {'path': 'yuki/coder/test_in/sample-1.txt', 'data': 'foo\n'},
+                {'path': 'yuki/coder/test_out/sample-1.txt', 'data': 'foo\n'},
+                {'path': 'yuki/coder/test_in/sample-2.txt', 'data': 'bar\n'},
+                {'path': 'yuki/coder/test_out/sample-2.txt', 'data': 'bar\n'},
+                {'path': 'yuki/coder/test_in/sample-3.txt', 'data': 'baz\n'},
+                {'path': 'yuki/coder/test_out/sample-3.txt', 'data': 'baz\n'},
+            ],
+            expected=[
                 {
-                    'path': 'yuki/coder/test_in/sample-1.txt',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-2.txt',
+                        'input': '%s/yuki/coder/test_in/sample-2.txt',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'yuki/coder/test_out/sample-1.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'yuki/coder/test_in/sample-2.txt',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'yuki/coder/test_out/sample-2.txt',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'yuki/coder/test_in/sample-3.txt',
-                    'data': 'baz\n'
-                },
-                {
-                    'path': 'yuki/coder/test_out/sample-3.txt',
-                    'data': 'baz\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-3.txt',
+                        'input': '%s/yuki/coder/test_in/sample-3.txt',
+                        'output': '%s/yuki/coder/test_out/sample-3.txt',
+                    },
+                    'output': 'baz\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-2.txt',
-                    'input': '%s/yuki/coder/test_in/sample-2.txt',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-3.txt',
-                    'input': '%s/yuki/coder/test_in/sample-3.txt',
-                    'output': '%s/yuki/coder/test_out/sample-3.txt',
-                },
-                'output': 'baz\n',
-                'exitcode': 0,
-            }],
         )
 
     def test_call_test_format_hack(self):
         self.snippet_call_test(
             args=['-c', cat(), '-d', 'a/b', '-f', 'c/test_%e/d/%s/e.case.txt'],
             files=[
+                {'path': 'a/b/c/test_in/d/sample.case.1/e.case.txt', 'data': 'foo\n'},
+                {'path': 'a/b/c/test_out/d/sample.case.1/e.case.txt', 'data': 'foo\n'},
+                {'path': 'a/b/c/test_in/d/sample.case.2/e.case.txt', 'data': 'bar\n'},
+                {'path': 'a/b/c/test_out/d/sample.case.2/e.case.txt', 'data': 'bar\n'},
+            ],
+            expected=[
                 {
-                    'path': 'a/b/c/test_in/d/sample.case.1/e.case.txt',
-                    'data': 'foo\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample.case.1',
+                        'input': '%s/a/b/c/test_in/d/sample.case.1/e.case.txt',
+                        'output': '%s/a/b/c/test_out/d/sample.case.1/e.case.txt',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
                 },
                 {
-                    'path': 'a/b/c/test_out/d/sample.case.1/e.case.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'a/b/c/test_in/d/sample.case.2/e.case.txt',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'a/b/c/test_out/d/sample.case.2/e.case.txt',
-                    'data': 'bar\n'
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample.case.2',
+                        'input': '%s/a/b/c/test_in/d/sample.case.2/e.case.txt',
+                        'output': '%s/a/b/c/test_out/d/sample.case.2/e.case.txt',
+                    },
+                    'output': 'bar\n',
+                    'exitcode': 0,
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample.case.1',
-                    'input': '%s/a/b/c/test_in/d/sample.case.1/e.case.txt',
-                    'output': '%s/a/b/c/test_out/d/sample.case.1/e.case.txt',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }, {
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample.case.2',
-                    'input': '%s/a/b/c/test_in/d/sample.case.2/e.case.txt',
-                    'output': '%s/a/b/c/test_out/d/sample.case.2/e.case.txt',
-                },
-                'output': 'bar\n',
-                'exitcode': 0,
-            }],
         )
 
     @unittest.skipIf(platform.system() == 'Darwin', 'GNU time is not installed on macOS')
@@ -895,33 +678,23 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', cat(), '-d', 'a.*/[abc]/**', '-f', '***/**/def/test_%e/%s.txt'],
             files=[
-                {
-                    'path': 'a.*/[abc]/**/***/**/def/test_in/1.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'a.*/[abc]/**/***/**/def/test_out/1.txt',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'a.*/a/**/**/**/def/test_in/2.txt',
-                    'data': 'bar\n'
-                },
-                {
-                    'path': 'a.*/[abc]/**/**/**/def/test_out/2.txt',
-                    'data': 'bar\n'
-                },
+                {'path': 'a.*/[abc]/**/***/**/def/test_in/1.txt', 'data': 'foo\n'},
+                {'path': 'a.*/[abc]/**/***/**/def/test_out/1.txt', 'data': 'foo\n'},
+                {'path': 'a.*/a/**/**/**/def/test_in/2.txt', 'data': 'bar\n'},
+                {'path': 'a.*/[abc]/**/**/**/def/test_out/2.txt', 'data': 'bar\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': '1',
-                    'input': '%s/a.*/[abc]/**/***/**/def/test_in/1.txt',
-                    'output': '%s/a.*/[abc]/**/***/**/def/test_out/1.txt',
-                },
-                'output': 'foo\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': '1',
+                        'input': '%s/a.*/[abc]/**/***/**/def/test_in/1.txt',
+                        'output': '%s/a.*/[abc]/**/***/**/def/test_out/1.txt',
+                    },
+                    'output': 'foo\n',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_test_in_parallel(self):
@@ -931,24 +704,30 @@ class TestTest(unittest.TestCase):
         expected = []
         for i in range(TOTAL):
             name = 'sample-%03d' % i
-            files += [{
-                'path': 'test/{}.in'.format(name),
-                'data': '{}\n'.format(i),
-            }]
-            files += [{
-                'path': 'test/{}.out'.format(name),
-                'data': '{}\n'.format(i),
-            }]
-            expected += [{
-                'status': 'AC' if i == 1 else 'WA',
-                'testcase': {
-                    'name': name,
-                    'input': '%s/test/{}.in'.format(name),
-                    'output': '%s/test/{}.out'.format(name),
-                },
-                'output': '1\n',
-                'exitcode': 0,
-            }]
+            files += [
+                {
+                    'path': 'test/{}.in'.format(name),
+                    'data': '{}\n'.format(i),
+                }
+            ]
+            files += [
+                {
+                    'path': 'test/{}.out'.format(name),
+                    'data': '{}\n'.format(i),
+                }
+            ]
+            expected += [
+                {
+                    'status': 'AC' if i == 1 else 'WA',
+                    'testcase': {
+                        'name': name,
+                        'input': '%s/test/{}.in'.format(name),
+                        'output': '%s/test/{}.out'.format(name),
+                    },
+                    'output': '1\n',
+                    'exitcode': 0,
+                }
+            ]
         self.snippet_call_test(
             args=['--jobs', str(PARALLEL), '--silent', '-c', tests.utils.python_c("import time; time.sleep(1); print(1)")],
             files=files,
@@ -960,10 +739,7 @@ class TestTest(unittest.TestCase):
         data = self.snippet_call_test(
             args=['-c', sleep_1sec(), '-t', '0.1'],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
             expected=None,
         )
@@ -974,10 +750,7 @@ class TestTest(unittest.TestCase):
         data = self.snippet_call_test(
             args=['-c', sleep_1sec(), '-t', '2.0'],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
             expected=None,
         )
@@ -991,10 +764,7 @@ class TestTest(unittest.TestCase):
         data = self.snippet_call_test(
             args=['-c', tests.utils.python_c("print(len(b'A' * 100000000))")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
             expected=None,
         )
@@ -1010,10 +780,7 @@ class TestTest(unittest.TestCase):
         data = self.snippet_call_test(
             args=['-c', tests.utils.python_c("print('foo')")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
             expected=None,
         )
@@ -1028,105 +795,97 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['--mle', '50', '-c', tests.utils.python_c("print(len(b'A' * 100000000))")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'MLE',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                },
-                'output': '100000000\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'MLE',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                    },
+                    'output': '100000000\n',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_stderr(self):
         self.snippet_call_test(
             args=['-c', tests.utils.python_c("import sys; print('foo', file=sys.stderr)")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                },
-                'output': '',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                    },
+                    'output': '',
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_runtime_error(self):
         self.snippet_call_test(
             args=['-c', tests.utils.python_c("exit(1)")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'RE',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                },
-                'output': '',
-                'exitcode': 1,
-            }],
+            expected=[
+                {
+                    'status': 'RE',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                    },
+                    'output': '',
+                    'exitcode': 1,
+                }
+            ],
         )
 
     def test_call_stderr_and_fail(self):
         self.snippet_call_test(
             args=['-c', tests.utils.python_c("import sys; print('good bye', file=sys.stderr); exit(255)")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-1.out', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': '',
-                'exitcode': 255,
-            }],
+            expected=[
+                {
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': '',
+                    'exitcode': 255,
+                }
+            ],
         )
 
     def test_call_non_unicode(self):
         self.snippet_call_test(
             args=['-c', tests.utils.python_c("import sys; sys.stdout.buffer.write(bytes(range(256)))")],
             files=[
-                {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
-                },
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                },
-                'output': bytes(range(256)).decode(errors='replace'),
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                    },
+                    'output': bytes(range(256)).decode(errors='replace'),
+                    'exitcode': 0,
+                }
+            ],
         )
 
     def test_call_output_uses_crlf(self):
@@ -1137,21 +896,20 @@ class TestTest(unittest.TestCase):
                     'path': 'test/sample-1.in',
                     'data': '',
                 },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nbar\nbaz\n'
-                },
+                {'path': 'test/sample-1.out', 'data': 'foo\nbar\nbaz\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\r\nbar\r\nbaz\r\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\r\nbar\r\nbaz\r\n',
+                    'exitcode': 0,
+                }
+            ],
             replace_output_newline=False,
         )
 
@@ -1168,16 +926,18 @@ class TestTest(unittest.TestCase):
                     'data': 'foo\r\nbar\r\nbaz\r\n',
                 },
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\nbar\nbaz\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\nbar\nbaz\n',
+                    'exitcode': 0,
+                }
+            ],
             replace_output_newline=False,
         )
 
@@ -1194,16 +954,18 @@ class TestTest(unittest.TestCase):
                     'data': 'foo\r\nbar\r\nbaz\r\n',
                 },
             ],
-            expected=[{
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\nbar\nbaz\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\nbar\nbaz\n',
+                    'exitcode': 0,
+                }
+            ],
             replace_output_newline=False,
         )
 
@@ -1215,21 +977,20 @@ class TestTest(unittest.TestCase):
                     'path': 'test/sample-1.in',
                     'data': '',
                 },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nbar\nbaz\n'
-                },
+                {'path': 'test/sample-1.out', 'data': 'foo\nbar\nbaz\n'},
             ],
-            expected=[{
-                'status': 'AC',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\r\nbar\nbaz\r\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'AC',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\r\nbar\nbaz\r\n',
+                    'exitcode': 0,
+                }
+            ],
             replace_output_newline=False,
         )
 
@@ -1241,21 +1002,20 @@ class TestTest(unittest.TestCase):
                     'path': 'test/sample-1.in',
                     'data': '',
                 },
-                {
-                    'path': 'test/sample-1.out',
-                    'data': 'foo\nbar\nbaz\n'
-                },
+                {'path': 'test/sample-1.out', 'data': 'foo\nbar\nbaz\n'},
             ],
-            expected=[{
-                'status': 'WA',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                    'output': '%s/test/sample-1.out',
-                },
-                'output': 'foo\r\nbar\nbaz\r\n',
-                'exitcode': 0,
-            }],
+            expected=[
+                {
+                    'status': 'WA',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                        'output': '%s/test/sample-1.out',
+                    },
+                    'output': 'foo\r\nbar\nbaz\r\n',
+                    'exitcode': 0,
+                }
+            ],
             replace_output_newline=False,
         )
 
@@ -1265,32 +1025,29 @@ class TestTest(unittest.TestCase):
         self.snippet_call_test(
             args=['-c', tests.utils.python_c("import time; time.sleep(100)  # {}".format(marker)), '--tle', '1'],
             files=[
+                {'path': 'test/sample-1.in', 'data': 'foo\n'},
+                {'path': 'test/sample-2.in', 'data': 'foo\n'},
+            ],
+            expected=[
                 {
-                    'path': 'test/sample-1.in',
-                    'data': 'foo\n'
+                    'status': 'TLE',
+                    'testcase': {
+                        'name': 'sample-1',
+                        'input': '%s/test/sample-1.in',
+                    },
+                    'output': '',
+                    'exitcode': None,
                 },
                 {
-                    'path': 'test/sample-2.in',
-                    'data': 'foo\n'
+                    'status': 'TLE',
+                    'testcase': {
+                        'name': 'sample-2',
+                        'input': '%s/test/sample-2.in',
+                    },
+                    'output': '',
+                    'exitcode': None,
                 },
             ],
-            expected=[{
-                'status': 'TLE',
-                'testcase': {
-                    'name': 'sample-1',
-                    'input': '%s/test/sample-1.in',
-                },
-                'output': '',
-                'exitcode': None,
-            }, {
-                'status': 'TLE',
-                'testcase': {
-                    'name': 'sample-2',
-                    'input': '%s/test/sample-2.in',
-                },
-                'output': '',
-                'exitcode': None,
-            }],
         )
         # check there are no processes whose command-line arguments contains the marker word
         for cmdline in pathlib.Path('/proc').glob('*/cmdline'):
@@ -1302,10 +1059,7 @@ class TestTest(unittest.TestCase):
         marker_for_callee = 'orphan-%08x' % random.randrange(2**32)
         marker_for_caller = 'orphan-%08x' % random.randrange(2**32)
         files = [
-            {
-                'path': 'test/{}-1.in'.format(marker_for_caller),
-                'data': 'foo\n'
-            },
+            {'path': 'test/{}-1.in'.format(marker_for_caller), 'data': 'foo\n'},
         ]
 
         def send_keyboard_interrupt():
