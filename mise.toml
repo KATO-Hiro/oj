@@ -1,0 +1,13 @@
+[tools]
+python = "3.13"
+uv = "0.11.27"
+
+[settings]
+# Auto-create/activate .venv when uv.lock is present.
+python.uv_venv_auto = true
+
+[env]
+# Pin uv to mise-managed python (avoid uv's own duplicate download).
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+# Deterministic oracle: disable the per-invocation PyPI update-check (step 5.5).
+OJ_NO_UPDATE_CHECK = "1"
