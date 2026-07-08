@@ -1,0 +1,79 @@
+[project]
+name = "online-judge-tools"
+dynamic = ["version"]
+description = "CLI tool to solve problems of competitive programming"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"                       # PEP 639 SPDX (requires setuptools>=77)
+authors = [{ name = "Kimiyuki Onaka", email = "kimiyuki95@gmail.com" }]      # original author
+maintainers = [{ name = "Kato Hiroki", email = "k.hiro1818@gmail.com" }]     # maintainer of this fork
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+dependencies = [
+    # Oracle is frozen: exact pin, not a range. Matches 0B fetch-reference tag v10.10.1.
+    "online-judge-api-client == 10.10.1",
+    "colorama >= 0.3, < 1",
+    "packaging >= 24",
+    "requests >= 2, < 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/online-judge-tools/oj"
+
+[project.scripts]
+oj = "onlinejudge_command.main:main"
+
+[project.optional-dependencies]
+selenium = ["selenium >= 3.141.0"]
+
+[dependency-groups]                   # PEP 735. dev is installed by default via `uv sync`.
+dev = [
+    "ruff >= 0.9",
+    "mypy >= 1.10",
+    "pytest >= 8, < 9",
+]
+
+[build-system]
+requires = ["setuptools >= 77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "onlinejudge_command.__about__.__version__" }
+
+[tool.ruff]
+line-length = 9999                    # inherit yapf column_limit=9999 to minimize reflow
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]              # pycodestyle-error + pyflakes + isort
+ignore = [                            # port the ruff-equivalent pylint disables from setup.cfg
+    "E501",   # line-too-long
+    "E731",   # unnecessary-lambda-assignment
+    "E402",   # module-import-not-at-top-of-file (wrong-import-order equiv.)
+    "E741",   # ambiguous-variable-name (maps to pylint invalid-name, disabled globally)
+    "F403", "F405",   # `from typing import *` (wildcard / undefined) — ignore, do not fix
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Intentional unused import: a probe that detects a broken (< 10.0.0) install.
+# Preserves the existing `# pylint: disable=unused-import` without touching code.
+"onlinejudge_command/__0_workaround_for_conflict.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["onlinejudge", "onlinejudge_command"]
+
+[tool.ruff.format]
+quote-style = "preserve"             # keep existing single quotes to reduce diff
+
+[tool.mypy]
+ignore_missing_imports = true

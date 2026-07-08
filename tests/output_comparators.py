@@ -1,5 +1,4 @@
-"""This module has unit tests for onlinejudge_command.output_comparators module.
-"""
+"""This module has unit tests for onlinejudge_command.output_comparators module."""
 
 import unittest
 

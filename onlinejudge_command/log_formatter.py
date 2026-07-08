@@ -43,7 +43,7 @@ class LogFormatter(logging.Formatter):
             for key, value in log_colors_semantics.items():
                 if message.upper().startswith(key + ':'):
                     heading = value
-                    message = message[len(key + ':'):].lstrip()
+                    message = message[len(key + ':') :].lstrip()
                     break
         if heading is None:
             heading = log_colors_level[record.levelno]

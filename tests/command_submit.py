@@ -19,10 +19,7 @@ class SubmitArgumentsTest(unittest.TestCase):
 
         url = 'https://atcoder.jp/contests/practice/tasks/practice_2'
         files = [
-            {
-                'path': 'a.cpp',
-                'data': 'compile error'
-            },
+            {'path': 'a.cpp', 'data': 'compile error'},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['dl', url], check=False)
@@ -33,10 +30,7 @@ class SubmitArgumentsTest(unittest.TestCase):
 
         url = 'https://atcoder.jp/contests/practice/tasks/practice_2'
         files = [
-            {
-                'path': 'a.cpp',
-                'data': 'compile error'
-            },
+            {'path': 'a.cpp', 'data': 'compile error'},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['dl', 'https://atcoder.jp/contests/abc099/tasks/abc099_a'], check=True)
@@ -50,10 +44,7 @@ class SubmitArgumentsTest(unittest.TestCase):
 
         url = 'https://atcoder.jp/contests/practice/tasks/practice_1'
         files = [
-            {
-                'path': 'a.pl',
-                'data': 'print<>+(<>=~$",$`+$\'),$",<>'
-            },
+            {'path': 'a.pl', 'data': 'print<>+(<>=~$",$`+$\'),$",<>'},
             {
                 'path': 'browse.sh',
                 'data': '#!/bin/sh\necho "$@" > url.txt\n',
@@ -85,10 +76,7 @@ class SubmitArgumentsTest(unittest.TestCase):
         }
         '''
         files = [
-            {
-                'path': 'main.cpp',
-                'data': code
-            },
+            {'path': 'main.cpp', 'data': code},
         ]
 
         with tests.utils.sandbox(files):
@@ -113,10 +101,7 @@ int main() {
 }
 '''
         files = [
-            {
-                'path': 'main.cpp',
-                'data': code
-            },
+            {'path': 'main.cpp', 'data': code},
         ]
 
         with tests.utils.sandbox(files):
@@ -148,10 +133,7 @@ assert n == 26 and q == 1000
 print('!', ''.join(quick_sort(string.ascii_uppercase[: n])))
 '''
         files = [
-            {
-                'path': 'main.py',
-                'data': code
-            },
+            {'path': 'main.py', 'data': code},
         ]
 
         with tests.utils.sandbox(files):
@@ -163,17 +145,19 @@ class SubmitCodeforcesTest(unittest.TestCase):
     def test_call_submit_beta_1_a(self):
 
         url = 'https://codeforces.com/contest/1/problem/A'
-        code = '\n'.join([
-            '#!/usr/bin/env python3',
-            'h, w, a = map(int, input().split())',
-            'print(((h + a - 1) // a) * ((w + a - 1) // a))',
-            '# ' + str(int(time.time())),  # to bypass the "You have submitted exactly the same code before" error
-        ]) + '\n'
+        code = (
+            '\n'.join(
+                [
+                    '#!/usr/bin/env python3',
+                    'h, w, a = map(int, input().split())',
+                    'print(((h + a - 1) // a) * ((w + a - 1) // a))',
+                    '# ' + str(int(time.time())),  # to bypass the "You have submitted exactly the same code before" error
+                ]
+            )
+            + '\n'
+        )
         files = [
-            {
-                'path': 'a.py',
-                'data': code
-            },
+            {'path': 'a.py', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'a.py'], check=True)
@@ -182,7 +166,8 @@ class SubmitCodeforcesTest(unittest.TestCase):
     def test_call_submit_beta_3_b(self):
 
         url = 'https://codeforces.com/contest/3/problem/B'
-        code = r'''#include <bits/stdc++.h>
+        code = (
+            r'''#include <bits/stdc++.h>
 #define REP(i, n) for (int i = 0; (i) < (int)(n); ++ (i))
 #define ALL(x) begin(x), end(x)
 using namespace std;
@@ -241,12 +226,13 @@ int main() {
     }
     return 0;
 }
-''' + '// ' + str(int(time.time())) + '\n'  # to bypass the "You have submitted exactly the same code before" error
+'''
+            + '// '
+            + str(int(time.time()))
+            + '\n'
+        )  # to bypass the "You have submitted exactly the same code before" error
         files = [
-            {
-                'path': 'main.cpp',
-                'data': code
-            },
+            {'path': 'main.cpp', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'main.cpp'], check=True)
@@ -257,15 +243,17 @@ class SubmitYukicoderTest(unittest.TestCase):
     def test_call_submit_9000(self):
 
         url = 'https://yukicoder.me/problems/no/9000'
-        code = '\n'.join([
-            '#!/usr/bin/env python2',
-            'print "Hello World!"',
-        ]) + '\n'
+        code = (
+            '\n'.join(
+                [
+                    '#!/usr/bin/env python2',
+                    'print "Hello World!"',
+                ]
+            )
+            + '\n'
+        )
         files = [
-            {
-                'path': 'a.py',
-                'data': code
-            },
+            {'path': 'a.py', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'a.py'], check=True)
@@ -284,10 +272,7 @@ int main() {
 }
 '''
         files = [
-            {
-                'path': 'main.cpp',
-                'data': code
-            },
+            {'path': 'main.cpp', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'main.cpp'], check=True)
@@ -310,10 +295,7 @@ for i in range(len(s) // 3):
 print(ans)
 '''
         files = [
-            {
-                'path': 'a.py',
-                'data': code
-            },
+            {'path': 'a.py', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'a.py'], check=True)
@@ -328,10 +310,7 @@ s = input()
 print(s)
 '''
         files = [
-            {
-                'path': 'a.py',
-                'data': code
-            },
+            {'path': 'a.py', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-l', '58482c1804469e2585024324', '-y', '--no-open', url, 'a.py'], check=True)
@@ -355,10 +334,7 @@ int main()
 }
 '''
         files = [
-            {
-                'path': 'a.cpp',
-                'data': code
-            },
+            {'path': 'a.cpp', 'data': code},
         ]
         with tests.utils.sandbox(files):
             tests.utils.run(['s', '-y', '--no-open', url, 'a.cpp'], check=True)

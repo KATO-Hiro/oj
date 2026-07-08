@@ -1,5 +1,6 @@
 import http.client
 import json
+import os
 import time
 from logging import getLogger
 from typing import *
@@ -90,6 +91,9 @@ def run() -> bool:
     """
     :returns: :any:`True` if they are updated.
     """
+
+    if os.environ.get('OJ_NO_UPDATE_CHECK'):  # deterministic oracle: skip the PyPI update-check
+        return True
 
     try:
         is_updated = run_for_package(package_name=version.__package_name__, current_version=version.__version__)

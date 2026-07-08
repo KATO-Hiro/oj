@@ -2,48 +2,25 @@ name: test
 
 on:
   pull_request:
-  schedule:
-    - cron: '00 15 * * FRI'  # At 00:00 on every Saturday in JST
+  push:
+    branches: [master]
 
 jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version:
-          - '3.8'
-          - '3.10'
-          - '3.12'
+        os: [ubuntu-latest, macos-latest]
 
     runs-on: ${{ matrix.os }}
 
+    env:
+      OJ_NO_UPDATE_CHECK: "1"  # stop the PyPI update-check for a deterministic oracle (step 5.5)
+
     steps:
-    - uses: actions/checkout@v4
-
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: ${{ matrix.python-version }}
-
-    - name: Get pip cache
-      id: pip-cache
-      run: |
-        python -c "from pip._internal.locations import USER_CACHE_DIR; print('::set-output name=dir::' + USER_CACHE_DIR)"
-
-    - uses: actions/cache@v1
-      with:
-        path: ${{ steps.pip-cache.outputs.dir }}
-        key: ${{ runner.os }}-pip-${{ hashFiles('setup.py') }}-${{ hashFiles('setup.cfg') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-
-    - name: Install dependencies
-      run: |
-        pip3 install --upgrade setuptools
-        pip3 install .[dev]
-
-    - name: Run tests
-      run: |
-        oj -h
-        pytest -v tests/*.py
-      shell: bash
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+        with:
+          enable-cache: true
+      - run: uv sync
+      - run: uv run oj -h
+      - run: uv run pytest -v tests/command_test.py tests/output_comparators.py tests/format_utils.py

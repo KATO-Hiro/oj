@@ -19,11 +19,16 @@ class DownloadHistory:
         logger.info('append the downloading history: %s', self.path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, 'a') as fh:
-            fh.write(json.dumps({
-                'timestamp': int(time.time()),  # this should not be int, but Python's strptime is too weak and datetime.fromisoformat is from 3.7
-                'directory': str(directory),
-                'url': problem.get_url(),
-            }) + '\n')
+            fh.write(
+                json.dumps(
+                    {
+                        'timestamp': int(time.time()),  # this should not be int, but Python's strptime is too weak and datetime.fromisoformat is from 3.7
+                        'directory': str(directory),
+                        'url': problem.get_url(),
+                    }
+                )
+                + '\n'
+            )
         self._flush()
 
     def remove(self, *, directory: pathlib.Path) -> None:
@@ -42,7 +47,7 @@ class DownloadHistory:
             with open(self.path) as fh:
                 history_lines = fh.readlines()
             with open(self.path, 'w') as fh:
-                fh.write(''.join(history_lines[:-len(history_lines) // 2]))
+                fh.write(''.join(history_lines[: -len(history_lines) // 2]))
             logger.info('halve history at: %s', self.path)
 
     def get(self, *, directory: pathlib.Path) -> List[str]:

@@ -137,36 +137,32 @@ def red(s: str) -> str:
 
 
 def green_diff(s: str) -> str:
-    """green_diff(s) is deprecated.
-    """
+    """green_diff(s) is deprecated."""
 
     return colorama.Fore.RESET + colorama.Back.GREEN + colorama.Style.BRIGHT + s + colorama.Style.NORMAL + colorama.Back.RESET + colorama.Fore.GREEN
 
 
 def red_diff(s: str) -> str:
-    """red_diff(s) is deprecated.
-    """
+    """red_diff(s) is deprecated."""
 
     return colorama.Fore.RESET + colorama.Back.RED + colorama.Style.BRIGHT + s + colorama.Style.NORMAL + colorama.Back.RESET + colorama.Fore.RED
 
 
 def success(msg: str) -> str:
-    """success(msg) adds a header to msg for logging.
-    """
+    """success(msg) adds a header to msg for logging."""
 
     return colorama.Fore.GREEN + 'SUCCESS' + colorama.Style.RESET + ': ' + msg
 
 
 def failure(msg: str) -> str:
-    """success(msg) adds a header to msg for logging.
-    """
+    """success(msg) adds a header to msg for logging."""
 
     return colorama.Fore.RED + 'FAILURE' + colorama.Style.RESET + ': ' + msg
 
 
 def remove_suffix(s: str, suffix: str) -> str:
     assert s.endswith(suffix)
-    return s[:-len(suffix)]
+    return s[: -len(suffix)]
 
 
 tzinfo_jst = datetime.timezone(datetime.timedelta(hours=+9), 'JST')

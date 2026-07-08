@@ -53,7 +53,7 @@ def glob_with_format(directory: pathlib.Path, format: str) -> List[pathlib.Path]
     table = {}
     table['s'] = '*'
     table['e'] = '*'
-    pattern = (glob.escape(str(directory) + os.path.sep) + percentformat(glob.escape(format).replace(glob.escape('%'), '%'), table))
+    pattern = glob.escape(str(directory) + os.path.sep) + percentformat(glob.escape(format).replace(glob.escape('%'), '%'), table)
     paths = list(map(pathlib.Path, glob.glob(pattern)))
     for path in paths:
         logger.debug('testcase globbed: %s', path)
