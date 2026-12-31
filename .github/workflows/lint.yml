@@ -12,6 +12,12 @@ jobs:
         with:
           version: "0.14.0"
           enable-cache: true
+      # uv.lock has no Linux wheel for lxml 6.1.1 on Python 3.15.
+      # Building from source requires libxml2 and libxslt headers and links against zlib.
+      - name: Install lxml build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-dev libxslt1-dev zlib1g-dev
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run ruff format --check .
