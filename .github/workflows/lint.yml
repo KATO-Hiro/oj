@@ -7,11 +7,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0"
           enable-cache: true
+          prune-cache: true
+      # uv.lock has no Linux wheel for lxml 6.1.1 on Python 3.15.
+      # Building from source requires libxml2 and libxslt headers and links against zlib.
+      - name: Install lxml build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-dev libxslt1-dev zlib1g-dev
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run ruff format --check .
