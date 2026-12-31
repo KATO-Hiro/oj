@@ -17,7 +17,7 @@ Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink 
 uv sync
 ```
 
-This creates a `.venv` from `uv.lock` (Python pinned to 3.13) and installs the package in editable mode with the dev dependency group: `ruff`, `mypy`, `pytest`. Run tools via `uv run <cmd>`.
+This creates a `.venv` from `uv.lock` with Python 3.15.3 and installs the package in editable mode with the dev dependency group (`ruff`, `mypy`, `pytest`). Run tools via `uv run <cmd>`.
 
 ## Commands
 
